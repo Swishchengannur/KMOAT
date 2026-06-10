@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KMOAT 2026 – Kindandi Boys Awards</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap');
+
+  :root {
+    --gold: #FFD700;
+    --gold-dim: #B8940A;
+    --amber: #FF9A00;
+    --bg: #0D0B07;
+    --surface: #1A1710;
+    --surface2: #252118;
+    --text: #F5EDD4;
+    --muted: #8A7F60;
+    --red: #FF4444;
+    --green: #44FF88;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    text-align: center;
+    padding: 40px 20px 20px;
+    position: relative;
+    border-bottom: 1px solid #2E2A1A;
+  }
+
+  .trophy-icon {
+    font-size: 52px;
+    animation: trophy-pulse 2s ease-in-out infinite;
+    display: block;
+  }
+
+  @keyframes trophy-pulse {
+    0%, 100% { transform: scale(1) rotate(-3deg); }
+    50% { transform: scale(1.08) rotate(3deg); }
+  }
+
+  .header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 7vw, 64px);
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-shadow: 0 0 30px rgba(255,215,0,0.4), 0 2px 0 #7A5C00;
+    line-height: 1;
+    margin: 10px 0 6px;
+  }
+
+  .header .subtitle {
+    font-size: clamp(12px, 3vw, 18px);
+    color: var(--amber);
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  .header .year-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-top: 10px;
+  }
+
+  /* ── RULES ── */
+  .rules-section {
+    max-width: 720px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+  }
+
+  .rules-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+  }
+
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  @media (max-width: 500px) {
+    .rules-grid { grid-template-columns: 1fr; }
+  }
+
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid #2E2A1A;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .rule-card .rule-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .rule-card strong {
+    color: var(--amber);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* ── VOTING SECTION ── */
+  .main {
+    max-width: 720px;
+    margin: 30px auto;
+    padding: 0 20px 60px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    margin-bottom: 14px;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .vote-note {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .voted-msg {
+    background: linear-gradient(135deg, #1A2A1A, #0D1A0D);
+    border: 1px solid #2A4A2A;
+    color: var(--green);
+    text-align: center;
+    padding: 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: none;
+  }
+
+  /* candidate cards */
+  .candidate-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .candidate-card {
+    background: var(--surface);
+    border: 1px solid #2E2A1A;
+    border-radius: 8px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .candidate-card:hover {
+    border-color: var(--gold-dim);
+    background: var(--surface2);
+    transform: translateX(3px);
+  }
+
+  .candidate-card.selected {
+    border-color: var(--gold);
+    background: #211E0A;
+  }
+
+  .candidate-card.selected::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--gold);
+  }
+
+  .candidate-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .candidate-rank {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--muted);
+    width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  .candidate-rank.rank-1 { color: #FFD700; }
+  .candidate-rank.rank-2 { color: #C0C0C0; }
+  .candidate-rank.rank-3 { color: #CD7F32; }
+
+  .candidate-name {
+    font-weight: 700;
+    font-size: 15px;
+    flex: 1;
+  }
+
+  .candidate-votes {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--amber);
+    letter-spacing: 1px;
+  }
+
+  .candidate-tier {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-left: 44px;
+    margin-bottom: 4px;
+    transition: color 0.3s;
+  }
+
+  .vote-bar-bg {
+    height: 4px;
+    background: #2E2A1A;
+    border-radius: 2px;
+    margin-left: 44px;
+    overflow: hidden;
+  }
+
+  .vote-bar {
+    height: 100%;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--gold-dim), var(--gold));
+    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    width: 0%;
+  }
+
+  .selected-check {
+    position: absolute;
+    top: 10px; right: 12px;
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .candidate-card.selected .selected-check {
+    opacity: 1;
+  }
+
+  /* VOTE BUTTON */
+  .vote-btn-wrap {
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .vote-btn {
+    background: var(--gold);
+    color: #000;
+    border: none;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    padding: 14px 48px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.3);
+  }
+
+  .vote-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px rgba(255,215,0,0.45);
+  }
+
+  .vote-btn:active { transform: scale(0.97); }
+  .vote-btn:disabled {
+    background: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .vote-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ── LIVE DASHBOARD ── */
+  .dashboard {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    padding: 0 20px;
+  }
+
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1A0A0A;
+    border: 1px solid #4A1A1A;
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-left: 10px;
+  }
+
+  .live-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: blink 1s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .total-votes {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  .total-votes span {
+    color: var(--amber);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+  }
+
+  /* PODIUM */
+  .podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    margin-bottom: 24px;
+    height: 130px;
+  }
+
+  .podium-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    max-width: 120px;
+  }
+
+  .podium-name {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    text-align: center;
+  }
+
+  .podium-block {
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+    transition: height 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .podium-medal { font-size: 20px; }
+  .podium-pct { font-size: 13px; color: rgba(0,0,0,0.6); font-weight: 700; }
+
+  .podium-1 .podium-block { background: linear-gradient(180deg, #FFE44D, #C8970A); height: 100px; }
+  .podium-2 .podium-block { background: linear-gradient(180deg, #E8E8E8, #888); height: 70px; }
+  .podium-3 .podium-block { background: linear-gradient(180deg, #E8A060, #8B4A1A); height: 50px; }
+
+  /* RESET BTN */
+  .reset-btn {
+    background: transparent;
+    border: 1px solid #2E2A1A;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+    margin-top: 12px;
+  }
+
+  .reset-btn:hover {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* ── CONFETTI ── */
+  .confetti-wrap {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    overflow: hidden;
+    display: none;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid #2E2A1A;
+    margin: 30px 0;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+
+<!-- CONFETTI -->
+<div class="confetti-wrap" id="confetti"></div>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="trophy-icon">🏆</span>
+  <h1>Kindandi Boys Awards 2026</h1>
+  <div class="subtitle">Katt Myren of All Time</div>
+  <div class="year-badge">KMOAT · 20-YEAR EDITION</div>
+</div>
+
+<!-- RULES -->
+<div class="rules-section">
+  <div class="rules-title">📜 Official Rules & Regulations</div>
+  <div class="rules-grid">
+    <div class="rule-card">
+      <span class="rule-emoji">📅</span>
+      <div><strong>Scope of Crimes</strong>All kattings, disasters, and myren moments from 2005 to 2025 are eligible. No statute of limitations.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🗳️</span>
+      <div><strong>One Vote Per Person</strong>Each Kindandi Boy gets exactly one vote. Voting for yourself is allowed — and frankly expected.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🏆</span>
+      <div><strong>Grand Prize</strong>The KMOAT winner receives a "Special Prize" which will be announced after results. Trust the process.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🧠</span>
+      <div><strong>Recency Bias Prohibited</strong>Voters must consider the full 20-year katt archive. That 2008 incident still counts.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">📱</span>
+      <div><strong>Evidence Accepted</strong>Screenshots, witness accounts, and WhatsApp forwards from 2012 are all valid campaign material.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">🤝</span>
+      <div><strong>Coalition Voting Banned</strong>Vote trading, intimidation, and vote block formations are prohibited. But expected anyway.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">😶</span>
+      <div><strong>No Sore Losers</strong>All nominees agreed to be nominated by virtue of being in the group. Complaints go to /dev/null.</div>
+    </div>
+    <div class="rule-card">
+      <span class="rule-emoji">👑</span>
+      <div><strong>Hall of Fame</strong>Podium finishers (Top 3) will be immortalised in Kindandi Boys history. This is canon.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" style="max-width:720px; margin: 30px auto;">
+
+<!-- LIVE DASHBOARD -->
+<div class="dashboard">
+  <div class="section-title">
+    📊 Live Rankings
+    <span class="live-badge"><span class="live-dot"></span> LIVE</span>
+  </div>
+  <div class="total-votes">Total votes cast: <span id="total-count">0</span></div>
+  <div class="podium" id="podium">
+    <div class="podium-slot podium-2" id="pod-2">
+      <div class="podium-name" id="pod-2-name">—</div>
+      <div class="podium-block"><span class="podium-medal">🥈</span><span class="podium-pct" id="pod-2-pct">0%</span></div>
+    </div>
+    <div class="podium-slot podium-1" id="pod-1">
+      <div class="podium-name" id="pod-1-name">—</div>
+      <div class="podium-block"><span class="podium-medal">🥇</span><span class="podium-pct" id="pod-1-pct">0%</span></div>
+    </div>
+    <div class="podium-slot podium-3" id="pod-3">
+      <div class="podium-name" id="pod-3-name">—</div>
+      <div class="podium-block"><span class="podium-medal">🥉</span><span class="podium-pct" id="pod-3-pct">0%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- VOTING -->
+<div class="main">
+  <div class="section-title">
+    🗳️ Cast Your Vote
+    <span class="vote-note">Pick 1 winner</span>
+  </div>
+
+  <div class="voted-msg" id="voted-msg">
+    ✅ Your vote has been recorded! The people have spoken.
+  </div>
+
+  <div class="candidate-list" id="candidate-list"></div>
+
+  <div class="vote-btn-wrap">
+    <button class="vote-btn" id="vote-btn" disabled onclick="castVote()">CAST VOTE</button>
+    <div class="vote-hint" id="vote-hint">Select a candidate above to vote</div>
+  </div>
+
+  <div style="text-align:center;">
+    <button class="reset-btn" onclick="resetVote()">↺ Change my vote</button>
+  </div>
+</div>
+
+<div class="footer">
+  KINDANDI BOYS AWARDS 2026 &nbsp;·&nbsp; KMOAT EDITION &nbsp;·&nbsp; Results are final. Democracy is messy.
+</div>
+
+<script>
+const CANDIDATES = [
+  "Ashwin","Akshay","Sachin","Tom","Karan","Kevin","Sreehari",
+  "Donnu","Liju","Rohit","Kuruvi","Graci","Freddy","Shinon",
+  "Novvu","Shiju","Justin","Yakob","Nipun"
+];
+
+const TIERS = [
+  { min: 40, label: "👑 Supreme KMOAT", color: "#FFD700" },
+  { min: 25, label: "🔥 Legendary Katter", color: "#FF9A00" },
+  { min: 15, label: "😂 Elite Myren", color: "#FF6B35" },
+  { min: 8,  label: "💀 Certified Katt", color: "#CC44FF" },
+  { min: 3,  label: "📌 Contender", color: "#44AAFF" },
+  { min: 0,  label: "🌱 Just Getting Started", color: "#44FF88" },
+];
+
+const STORAGE_KEY = "kmoat_votes_2026";
+const MY_VOTE_KEY = "kmoat_my_vote_2026";
+
+// Load votes from localStorage
+function loadVotes() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch(e) {}
+  const obj = {};
+  CANDIDATES.forEach(c => obj[c] = 0);
+  return obj;
+}
+
+function saveVotes(votes) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(votes)); } catch(e) {}
+}
+
+function getMyVote() {
+  try { return localStorage.getItem(MY_VOTE_KEY); } catch(e) { return null; }
+}
+
+function setMyVote(name) {
+  try { localStorage.setItem(MY_VOTE_KEY, name); } catch(e) {}
+}
+
+let votes = loadVotes();
+let selectedCandidate = null;
+let hasVoted = getMyVote() !== null;
+
+function getTier(pct) {
+  return TIERS.find(t => pct >= t.min) || TIERS[TIERS.length - 1];
+}
+
+function getTotalVotes() {
+  return Object.values(votes).reduce((a, b) => a + b, 0);
+}
+
+function getSorted() {
+  return [...CANDIDATES].sort((a, b) => votes[b] - votes[a]);
+}
+
+function renderCandidates() {
+  const total = getTotalVotes();
+  const sorted = getSorted();
+  const list = document.getElementById('candidate-list');
+
+  list.innerHTML = '';
+  sorted.forEach((name, idx) => {
+    const v = votes[name];
+    const pct = total > 0 ? (v / total * 100) : 0;
+    const tier = getTier(pct);
+    const rank = idx + 1;
+    const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+    const isSelected = selectedCandidate === name;
+    const isMyVote = getMyVote() === name;
+
+    const card = document.createElement('div');
+    card.className = 'candidate-card' + (isSelected || isMyVote ? ' selected' : '');
+    card.dataset.name = name;
+    card.onclick = () => selectCandidate(name);
+
+    card.innerHTML = `
+      <div class="candidate-top">
+        <div class="candidate-rank ${rankClass}">${rank}</div>
+        <div class="candidate-name">${name}${isMyVote ? ' <span style="font-size:11px;color:var(--gold);">◀ YOUR VOTE</span>' : ''}</div>
+        <div class="candidate-votes">${v} vote${v !== 1 ? 's' : ''}</div>
+      </div>
+      <div class="candidate-tier" style="color:${tier.color}">${tier.label}</div>
+      <div class="vote-bar-bg"><div class="vote-bar" style="width:${pct}%"></div></div>
+      <span class="selected-check">✅</span>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function renderDashboard() {
+  const total = getTotalVotes();
+  document.getElementById('total-count').textContent = total;
+
+  const sorted = getSorted();
+  const top3 = sorted.slice(0, 3);
+
+  const ids = ['pod-1', 'pod-2', 'pod-3'];
+  const names = [top3[0], top3[1], top3[2]];
+
+  names.forEach((name, i) => {
+    const v = name ? votes[name] : 0;
+    const pct = total > 0 ? Math.round(v / total * 100) : 0;
+    document.getElementById(`${ids[i]}-name`).textContent = name || '—';
+    document.getElementById(`${ids[i]}-pct`).textContent = name ? `${pct}%` : '0%';
+  });
+}
+
+function selectCandidate(name) {
+  if (hasVoted) return;
+  selectedCandidate = name;
+
+  document.querySelectorAll('.candidate-card').forEach(card => {
+    card.classList.toggle('selected', card.dataset.name === name);
+  });
+
+  const btn = document.getElementById('vote-btn');
+  btn.disabled = false;
+  document.getElementById('vote-hint').textContent = `Voting for: ${name}`;
+}
+
+function castVote() {
+  if (!selectedCandidate || hasVoted) return;
+
+  votes[selectedCandidate] = (votes[selectedCandidate] || 0) + 1;
+  saveVotes(votes);
+  setMyVote(selectedCandidate);
+  hasVoted = true;
+
+  document.getElementById('voted-msg').style.display = 'block';
+  document.getElementById('vote-btn').disabled = true;
+  document.getElementById('vote-hint').textContent = `You voted for ${selectedCandidate}`;
+
+  renderCandidates();
+  renderDashboard();
+  launchConfetti();
+}
+
+function resetVote() {
+  // Only allow changing vote (remove my vote from counts)
+  const myVote = getMyVote();
+  if (myVote && votes[myVote] > 0) {
+    votes[myVote]--;
+    saveVotes(votes);
+  }
+  try { localStorage.removeItem(MY_VOTE_KEY); } catch(e) {}
+  hasVoted = false;
+  selectedCandidate = null;
+  document.getElementById('voted-msg').style.display = 'none';
+  document.getElementById('vote-btn').disabled = true;
+  document.getElementById('vote-hint').textContent = 'Select a candidate above to vote';
+  renderCandidates();
+  renderDashboard();
+}
+
+function launchConfetti() {
+  const wrap = document.getElementById('confetti');
+  wrap.style.display = 'block';
+  wrap.innerHTML = '';
+  const colors = ['#FFD700', '#FF9A00', '#FF4444', '#44FF88', '#44AAFF', '#CC44FF', '#FFFFFF'];
+  for (let i = 0; i < 80; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    const size = 6 + Math.random() * 10;
+    el.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius: ${Math.random() > 0.5 ? '50%' : '0'};
+      animation-duration: ${1.5 + Math.random() * 2}s;
+      animation-delay: ${Math.random() * 0.8}s;
+    `;
+    wrap.appendChild(el);
+  }
+  setTimeout(() => { wrap.style.display = 'none'; wrap.innerHTML = ''; }, 4000);
+}
+
+// Init
+renderCandidates();
+renderDashboard();
+
+// Auto-refresh dashboard every 5 seconds (simulates live feel; picks up votes from same browser)
+setInterval(() => {
+  votes = loadVotes();
+  renderCandidates();
+  renderDashboard();
+}, 5000);
+</script>
+</body>
+</html>
